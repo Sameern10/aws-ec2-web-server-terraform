@@ -3,9 +3,24 @@
 [![validate](https://github.com/Sameern10/aws-ec2-web-server-terraform/actions/workflows/validate.yml/badge.svg)](https://github.com/Sameern10/aws-ec2-web-server-terraform/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Infrastructure as Code that launches an **Amazon Linux 2023 (kernel 6.1)** EC2 instance into an **existing VPC, subnet and security group**, and serves a complete, styled website with Apache HTTPD. No manual steps after `apply`.
+Infrastructure as Code that launches an **Amazon Linux 2023 (kernel 6.1)** EC2 instance into an **existing VPC, subnet and security group**, and serves an interactive website with a live server dashboard through Apache HTTPD. No manual steps after `apply`.
 
-<!-- ![Deployed website](docs/screenshot.png) -->
+## Screenshots
+
+### Home page with live clock
+![Home page](docs/hero.png)
+
+### Live server dashboard
+![Live server dashboard](docs/dashboard.png)
+
+### Interactive tools
+![Task list and subnet calculator](docs/tools.png)
+
+### Dark mode
+![Dark theme](docs/dark-mode.png)
+
+### Deployment output
+![terraform apply output](docs/apply-output.png)
 
 ## Architecture
 
