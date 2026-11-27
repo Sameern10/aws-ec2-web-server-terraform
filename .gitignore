@@ -1,0 +1,22 @@
+# Local state and cache
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Your real values and secrets
+terraform.tfvars
+*.auto.tfvars
+*.pem
+*.key
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+region            = "ap-south-1"
+vpc_id            = "vpc-xxxxxxxxxxxxxxxxx"
+subnet_id         = "subnet-xxxxxxxxxxxxxxxxx"
+security_group_id = "sg-xxxxxxxxxxxxxxxxx"
+
+# Optional
+# instance_type = "t3.micro"
+# instance_name = "web-server"
+# key_name      = "my-keypair"

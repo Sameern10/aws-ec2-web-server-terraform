@@ -1,0 +1,4 @@
+# Keep Linux line endings so the boot script runs correctly on EC2,
+# even when the repo is checked out on Windows.
+*.sh text eol=lf
+*.tf text eol=lf
