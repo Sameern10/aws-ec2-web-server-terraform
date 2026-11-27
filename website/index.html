@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudSite | Live AWS Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <span class="logo">&#9729; CloudSite</span>
+    <div class="links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle dark mode">&#9788;</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Hosted on AWS EC2</h1>
+  <p>Amazon Linux 2023 &bull; Apache HTTPD &bull; Provisioned automatically</p>
+  <div class="clock" id="clock">--:--:--</div>
+  <a class="btn" href="#dashboard">View live server stats</a>
+</section>
+
+<section id="dashboard">
+  <h2>Live Server Dashboard</h2>
+  <p class="sub">Real values read from this instance, refreshed every 5 seconds. <span id="status" class="pill">checking...</span></p>
+  <div class="grid">
+    <div class="card">
+      <h3>Instance</h3>
+      <dl id="info"></dl>
+    </div>
+    <div class="card">
+      <h3>Resources</h3>
+      <div class="meter"><label>CPU load <span id="loadv"></span></label><div class="bar"><i id="loadb"></i></div></div>
+      <div class="meter"><label>Memory <span id="memv"></span></label><div class="bar"><i id="memb"></i></div></div>
+      <div class="meter"><label>Disk <span id="diskv"></span></label><div class="bar"><i id="diskb"></i></div></div>
+      <p class="muted">Uptime: <b id="uptime">-</b></p>
+    </div>
+    <div class="card">
+      <h3>Response time</h3>
+      <div class="big"><span id="ms">-</span> ms</div>
+      <div class="spark" id="spark"></div>
+      <button class="btn small" id="ping">Ping server</button>
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="alt">
+  <h2>Interactive Tools</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Task list</h3>
+      <div class="row"><input id="taskin" placeholder="Add a task..."><button class="btn small" id="taskadd">Add</button></div>
+      <ul id="tasks"></ul>
+      <p class="muted" id="taskcount"></p>
+    </div>
+    <div class="card">
+      <h3>VPC subnet calculator</h3>
+      <div class="row"><input id="cidr" value="172.31.0.0/16"><button class="btn small" id="cidrbtn">Calculate</button></div>
+      <dl id="cidrout"></dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form id="form">
+    <input id="n" placeholder="Your name" required>
+    <input id="e" type="email" placeholder="Your email" required>
+    <textarea id="m" rows="4" placeholder="Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="muted center">Demo form: it only validates in your browser and does not send data anywhere.</p>
+</section>
+
+<footer>&copy; 2026 CloudSite &mdash; Hosted on AWS EC2</footer>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

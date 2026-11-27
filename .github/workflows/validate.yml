@@ -22,5 +22,8 @@ jobs:
       - name: Validate
         run: terraform validate
 
-      - name: Check user data script syntax
-        run: bash -n user_data.sh
+      - name: Check boot script syntax
+        run: bash -n user_data.sh.tpl
+
+      - name: Check website JavaScript syntax
+        run: node --check website/js/app.js

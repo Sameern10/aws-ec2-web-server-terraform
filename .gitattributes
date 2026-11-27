@@ -1,4 +1,8 @@
-# Keep Linux line endings so the boot script runs correctly on EC2,
+# Keep Linux line endings so the boot script and website files work on EC2,
 # even when the repo is checked out on Windows.
 *.sh text eol=lf
+*.tpl text eol=lf
 *.tf text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf

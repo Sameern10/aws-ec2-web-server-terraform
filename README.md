@@ -26,8 +26,11 @@ flowchart LR
 - Always uses the latest Amazon Linux 2023 (kernel 6.1) AMI through the public SSM parameter, so no hardcoded AMI IDs
 - Deploys into your own VPC, subnet and security group, with input validation on the IDs
 - Verifies that the subnet belongs to the VPC before creating anything
-- Website built at first boot by `user_data.sh`: responsive page, CSS, contact form, custom 404 and a `/health.html` endpoint
-- The page shows the instance ID and Availability Zone, read securely through IMDSv2
+- A multi-section website deployed at first boot from the `website/` folder (HTML, CSS and JavaScript), with light and dark themes
+- **Live server dashboard** with real data from the instance: instance ID, type, Availability Zone, CPU load, memory, disk and uptime, refreshed every 5 seconds
+- **Response-time widget** that measures real requests to `/health.html`
+- **Interactive tools:** a task list saved in the browser and a VPC subnet calculator (network, broadcast, range and AWS usable IPs)
+- Custom 404 page and a `/health.html` endpoint
 - Security defaults: IMDSv2 enforced, encrypted gp3 root volume
 - Formatting and validation checked on every push by GitHub Actions
 
@@ -84,10 +87,18 @@ Open the `website_url` output in your browser. Allow 1 to 2 minutes after the in
 ├── variables.tf               # Inputs with validation
 ├── outputs.tf                 # Instance ID, public IP, website URL
 ├── providers.tf               # AWS provider and default tags
-├── user_data.sh               # Boot script: installs Apache and builds the site
+├── user_data.sh.tpl           # Boot script: installs Apache, deploys the site, starts the stats service
+├── website/
+│   ├── index.html             # Page structure
+│   ├── css/style.css          # Styles, light and dark theme
+│   └── js/app.js              # Dashboard, ping, task list, subnet calculator
 ├── terraform.tfvars.example   # Sample values
-└── .github/workflows/         # fmt and validate checks
+└── .github/workflows/         # fmt, validate and syntax checks
 ```
+
+## How the website works
+
+The page is static HTML, CSS and JavaScript served by Apache. Terraform injects the three website files into the boot script, so the whole site is rebuilt on every new instance. A small systemd service writes `stats.json` every 5 seconds, and the instance details in `info.json` are read once at boot from the EC2 metadata service (IMDSv2). The page fetches both files to draw the live dashboard. The task list and theme are stored in your browser only, and the contact form is a demo that does not send data anywhere.
 
 ## Troubleshooting
 

@@ -7,7 +7,12 @@ resource "aws_instance" "web" {
   key_name                    = var.key_name
 
   # Website is built by this script on first boot
-  user_data                   = file("${path.module}/user_data.sh")
+  user_data = templatefile("${path.module}/user_data.sh.tpl", {
+    index_html = file("${path.module}/website/index.html")
+    style_css  = file("${path.module}/website/css/style.css")
+    app_js     = file("${path.module}/website/js/app.js")
+  })
+
   user_data_replace_on_change = true
 
   # IMDSv2 only
